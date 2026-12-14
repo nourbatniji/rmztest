@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ── Design tokens (from the approved canvas) ─────────────────────────── */
+@theme inline {
+  --color-ink: #0f0f0e;
+  --color-cream: #f3e8cc;
+  --color-yellow: #ffca26;
+  --color-orange: #f86015;
+  --color-green: #9acc42;
+  --color-red: #d52518;
+  --color-coral: #e8402f;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --gutter: 1.25rem; /* mobile gutter — NOT yet design-approved */
+  --header-h: 84px; /* measured height of the fixed header (py-5 + 44px menu button) */
+}
+@media (min-width: 768px) {
+  :root { --gutter: 4rem; --header-h: 92px; } /* 64px gutter as on the approved desktop canvas; header measured 92px */
+}
+
+/* Anchor jumps and keyboard-focus scrolling land BELOW the fixed header (not applied to scroll animations). */
+html { background: var(--color-ink); scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+}
+::selection { background: var(--color-yellow); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 3px; }
+
+/* ── Typography roles used across the canvas ──────────────────────────── */
+@utility t-meta { /* small tracked caps */
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+@utility t-display { /* heavy condensed-feeling headline caps */
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+@utility t-body {
+  font-weight: 300;
+  line-height: 1.55;
+}
+@utility t-italic { /* the Playfair accent word */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  line-height: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── Admin only: light "studio manager" tokens ────────────────────────────
+   New names, so the public site's tokens above are untouched. Used by classes
+   like text-fg / bg-panel / bg-accent inside src/components/admin and src/app/admin. */
+@theme {
+  --color-paper: #f6f3ec;
+  --color-panel: #ffffff;
+  --color-fg: #1f1d1a;
+  --color-accent: #c8281c;
+  --color-ok: #1f7a3a;
+  --color-warn: #a85a00;
+  --color-bad: #b42318;
+}
+.admin-ui { color-scheme: light; background: var(--color-paper); color: var(--color-fg); }
+.admin-ui :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.admin-ui ::selection { background: var(--color-accent); color: #fff; }
